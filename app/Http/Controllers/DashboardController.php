@@ -4,22 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\Attendance;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $today = now()->toDateString();
+        $today = Carbon::today();
 
         $totalStudents = Student::count();
 
-        $totalAttendanceToday = Attendance::where('date', $today)->count();
+        $totalAttendanceToday = Attendance::whereDate('date', $today)->count();
 
-        $alreadyCheckout = Attendance::where('date', $today)
+        $alreadyCheckout = Attendance::whereDate('date', $today)
             ->whereNotNull('check_out')
             ->count();
 
-        $notCheckout = Attendance::where('date', $today)
+        $notCheckout = Attendance::whereDate('date', $today)
             ->whereNull('check_out')
             ->count();
 

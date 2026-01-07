@@ -42,4 +42,26 @@ class AttendanceController extends Controller
         return redirect()->route('attendance.index')
             ->with('success', 'Absensi berhasil disimpan');
     }
+     public function destroy($id)
+    {
+        $attendance = Attendance::findOrFail($id);
+        $attendance->delete();
+
+        return redirect()->route('attendance.index')
+            ->with('success', 'Data absensi berhasil dihapus');
+    }
+    public function checkout($id)
+{
+    $attendance = Attendance::findOrFail($id);
+
+    // Cegah double checkout
+    if ($attendance->check_out === null) {
+        $attendance->update([
+            'check_out' => now()->format('H:i:s')
+        ]);
+    }
+
+    return redirect()->route('attendance.index')
+        ->with('success', 'Siswa berhasil checkout (pulang)');
+}
 }

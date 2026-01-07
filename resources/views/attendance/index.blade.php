@@ -9,12 +9,12 @@
             margin: 0;
         }
 
-        header {
-            background-color: #de67c8ff;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+       header {
+        background-color: #073645ff;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
 
         .container {
             width: 90%;
@@ -47,7 +47,7 @@
         }
 
         table th {
-            background-color: #de67c8ff;
+            background-color: #073645ff;
             color: white;
             padding: 10px;
         }
@@ -96,6 +96,7 @@
                 <th>Nama Siswa</th>
                 <th>Tanggal</th>
                 <th>Status</th>
+                <th>Aksi</th>
             </tr>
 
             @foreach($attendances as $item)
@@ -104,14 +105,30 @@
     <td>{{ $item->student->name ?? '-' }}</td>
     <td>{{ $item->date }}</td>
     <td>{{ $item->status }}</td>
-    <td>{{ $item->check_in ?? '-' }}</td>
-    <td>{{ $item->check_out ?? '-' }}</td>
+    <td>
+        {{-- Pulang / Sudah Pulang --}}
+        @if($item->check_out == null)
+            <form action="{{ route('attendance.checkout', $item->id) }}"
+                  method="POST" style="display:inline;">
+                @csrf
+                @method('PUT')
+                <button type="submit">Pulang</button>
+            </form>
+        @else
+            <span>Sudah Pulang</span>
+        @endif
+
+        {{-- Hapus --}}
+        <form action="{{ route('attendance.destroy', $item->id) }}"
+              method="POST"
+              style="display:inline;">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Hapus</button>
+        </form>
+    </td>
 </tr>
 @endforeach
-
-        </table>
+    </table>
     </div>
-</div>
-
-</body>
-</html>
+    

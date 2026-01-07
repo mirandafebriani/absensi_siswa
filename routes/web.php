@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
         ->name('attendance.create');
     Route::post('/attendance', [AttendanceController::class, 'store'])
         ->name('attendance.store');
+    Route::delete('/attendance/{id}', [AttendanceController::class, 'destroy'])
+    ->name('attendance.destroy');
 
     // LAPORAN ABSENSI
     Route::get('/attendance/report', [AttendanceController::class, 'report'])
@@ -53,6 +55,13 @@ Route::middleware('auth')->group(function () {
         $logs = \App\Models\ActivityLog::latest()->get();
         return view('activity-log.index', compact('logs'));
     })->name('activity.log');
+    // CHECK OUT ABSENSI
+    Route::put('/attendance/{id}/checkout', [AttendanceController::class, 'checkout'])
+    ->name('attendance.checkout');
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+
 });
 
 require __DIR__.'/auth.php';
